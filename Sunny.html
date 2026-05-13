@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message To My Heart</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(135deg,#ff4d6d,#ff8fab);
+}
+
+.container{
+text-align:center;
+z-index:2;
+}
+
+button{
+padding:18px 35px;
+font-size:24px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff4d6d;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,255,255,0.8);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#message{
+display:none;
+margin-top:30px;
+font-size:42px;
+color:white;
+font-weight:bold;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:0 0 30px #fff,0 0 50px pink;
+}
+}
+
+.emoji{
+position:absolute;
+font-size:30px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<button onclick="openMessage()">Message To My Heart 💌</button>
+
+<div id="message">
+Sanisha ❤️😘🧿
+</div>
+</div>
+
+<script>
+
+function openMessage(){
+
+document.getElementById("message").style.display="block";
+
+setInterval(() => {
+
+let emoji = document.createElement("div");
+emoji.classList.add("emoji");
+
+let arr = ["❤️","😘","🧿"];
+emoji.innerHTML = arr[Math.floor(Math.random()*arr.length)];
+
+emoji.style.left = Math.random()*100 + "vw";
+emoji.style.fontSize = (25 + Math.random()*30) + "px";
+
+document.body.appendChild(emoji);
+
+setTimeout(()=>{
+emoji.remove();
+},5000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
